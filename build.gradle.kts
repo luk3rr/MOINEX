@@ -90,7 +90,7 @@ dependencies {
 }
 
 group = "org.moinex.app"
-version = "2.27.0"
+version = "2.27.1"
 description = "Moinex"
 
 java {
