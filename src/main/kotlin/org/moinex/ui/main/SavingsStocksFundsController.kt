@@ -348,8 +348,10 @@ class SavingsStocksFundsController(
             background = {
                 runCatching {
                     val tickers = stocksFundsTabTickerTable.items.toList()
-                    tickerService.updateTickersPriceFromApi(tickers).also {
-                        tickerPriceHistoryService.syncDailyPriceHistory(tickers, force = true)
+                    APIUtils.withoutYahooCooldown {
+                        tickerService.updateTickersPriceFromApi(tickers).also {
+                            tickerPriceHistoryService.syncDailyPriceHistory(tickers, force = true)
+                        }
                     }
                 }
             },
