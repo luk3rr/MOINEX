@@ -212,6 +212,7 @@ object CapturePlan {
                 Files.ADD_INCOME_FXML,
                 detail = "640x620",
             ),
+            CaptureTarget(40, "mcp-calls", CaptureKind.DIALOG_LAYOUT, Files.MCP_CALLS_FXML, detail = "820x560"),
         )
 
     /**

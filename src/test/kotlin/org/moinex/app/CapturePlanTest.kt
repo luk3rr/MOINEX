@@ -54,11 +54,12 @@ class CapturePlanTest :
                             "layout-add-wishlist-item",
                             "layout-add-crypto-exchange",
                             "layout-add-income",
+                            "mcp-calls",
                         )
                 }
 
-                Then("the indexes are the fixed ones, with all 39 slots filled") {
-                    targets.map { it.index } shouldContainExactly (1..39).toList()
+                Then("the indexes are the fixed ones, with all 40 slots filled") {
+                    targets.map { it.index } shouldContainExactly (1..40).toList()
                 }
 
                 Then("every screen has a stylesheet and every dialog or alert has none") {

@@ -1,0 +1,46 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>MOINEX · Servidor MCP</title>
+<style>
+body{margin:0;padding:24px;background:#21222C;color:#F8F8F2;font:14px system-ui,sans-serif}
+h2{margin:28px 0 10px}.muted{color:#BFBFC3}
+.wrap{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.col{width:640px}
+.card{background:#282A36;border:1px solid #44475A;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:10px;align-items:center}
+.in{background:#282A36;border:1px solid #44475A;border-radius:6px;padding:7px 10px;flex:1;font-family:monospace}
+button{background:#44475A;color:#F8F8F2;border:2px solid #44475A;border-radius:20px;padding:6px 16px;font:inherit}
+button.a{background:#BD93F9;border-color:#BD93F9;color:#21222C}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #44475A;padding:6px;text-align:left}
+.ok{color:#50FA7B}.err{color:#FF5555}
+</style></head><body>
+<p class="muted">Cartão novo nas Configurações. Dados fictícios. A diferença entre A e B é onde fica o registro de chamadas.</p>
+<div class="wrap">
+<div class="col"><h2>A · registro dentro do cartão</h2>
+<div class="card">
+<b>Servidor MCP (para IAs)</b>
+<span class="muted">Deixa um assistente seu, neste computador, ler e alterar os dados do MOINEX.</span>
+<label><input type="checkbox" checked> Ligar o servidor</label>
+<label><input type="checkbox" checked> Somente leitura</label>
+<span class="ok">● Rodando</span>
+<div class="row"><span style="width:70px">Endereço</span><div class="in">http://127.0.0.1:47655/mcp</div><button>Copiar</button></div>
+<div class="row"><span style="width:70px">Token</span><div class="in">••••••••••••••••••••••••</div><button>Mostrar</button><button>Copiar</button><button>Gerar outro</button></div>
+<div class="row"><button class="a">Copiar comando do Claude Code</button></div>
+<b>Chamadas recentes</b>
+<table><tr><th>Quando</th><th>Ferramenta</th><th>Resultado</th><th>Mudanças</th></tr>
+<tr><td>28/12 14:02</td><td>create_wallet_transaction</td><td class="ok">ok</td><td>+1 lançamento, 1 carteira alterada</td></tr>
+<tr><td>28/12 14:01</td><td>delete_transfer</td><td class="err">sem confirm</td><td>—</td></tr>
+<tr><td>28/12 14:00</td><td>list_wallets</td><td class="ok">ok</td><td>—</td></tr></table>
+<div class="row"><button>Limpar registro</button></div>
+</div></div>
+<div class="col"><h2>B · registro em diálogo</h2>
+<div class="card">
+<b>Servidor MCP (para IAs)</b>
+<span class="muted">Deixa um assistente seu, neste computador, ler e alterar os dados do MOINEX.</span>
+<label><input type="checkbox" checked> Ligar o servidor</label>
+<label><input type="checkbox" checked> Somente leitura</label>
+<span class="ok">● Rodando · última chamada há 2 min</span>
+<div class="row"><span style="width:70px">Endereço</span><div class="in">http://127.0.0.1:47655/mcp</div><button>Copiar</button></div>
+<div class="row"><span style="width:70px">Token</span><div class="in">••••••••••••••••••••••••</div><button>Mostrar</button><button>Copiar</button><button>Gerar outro</button></div>
+<div class="row"><button class="a">Copiar comando do Claude Code</button><button>Ver chamadas…</button></div>
+</div>
+<p class="muted">"Ver chamadas…" abre um diálogo (overlay, redimensionável) com a tabela, o detalhe do que mudou em cada chamada e "Limpar registro".</p>
+</div></div></body></html>

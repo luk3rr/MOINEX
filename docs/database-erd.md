@@ -2,7 +2,7 @@
 
 Gerado por `scripts/dev/generate_erd.py` a partir das migrations Flyway (`src/main/resources/db/migration/`). Não edite à mão: rode `make erd` depois de criar uma migration.
 
-O banco tem 44 tabelas. Datas são guardadas como texto ISO, e valores monetários como `numeric`. O SQLite do app não liga `PRAGMA foreign_keys`, então as chaves estrangeiras documentam as relações, mas o banco não as impõe; exclusões em cascata são feitas pelo código.
+O banco tem 45 tabelas. Datas são guardadas como texto ISO, e valores monetários como `numeric`. O SQLite do app não liga `PRAGMA foreign_keys`, então as chaves estrangeiras documentam as relações, mas o banco não as impõe; exclusões em cascata são feitas pelo código.
 
 Legenda: `PK` chave primária, `FK` chave estrangeira. `||--o{` é um para muitos; `|o--o{` quando a chave estrangeira aceita nulo; `|o--o|` é um para um.
 
@@ -71,6 +71,8 @@ erDiagram
   MARKET_INDICATOR_HISTORY {
   }
   MARKET_QUOTES_AND_COMMODITIES {
+  }
+  MCP_CALL {
   }
   NET_WORTH_SNAPSHOT {
   }
@@ -565,4 +567,20 @@ erDiagram
   AI_CHAT ||--o{ AI_CHAT_MESSAGE : "chat_id"
   AI_CHAT_MESSAGE ||--o{ AI_CHAT_CHANGE_SET : "message_id"
   AI_CHAT_CHANGE_SET ||--o{ AI_CHAT_CHANGE : "change_set_id"
+```
+
+## Outras tabelas
+
+```mermaid
+erDiagram
+  MCP_CALL {
+    integer id PK
+    varchar created_at
+    varchar tool
+    varchar outcome
+    boolean is_write
+    boolean dry_run
+    text message
+    text changes_json
+  }
 ```

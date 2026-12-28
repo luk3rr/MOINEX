@@ -14,6 +14,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import org.moinex.common.util.APIUtils
 import org.moinex.common.util.FxUtils
+import org.moinex.mcp.McpServerManager
 import org.moinex.service.ai.AiChatHistoryService
 import org.moinex.service.creditcard.RecurringCreditCardDebtService
 import org.moinex.service.investment.BondInterestCalculationService
@@ -46,6 +47,7 @@ class AppStartupRunner(
     private val bondInterestCalculationService: BondInterestCalculationService,
     private val releaseUpdateScheduler: ReleaseUpdateScheduler,
     private val aiChatHistoryService: AiChatHistoryService,
+    private val mcpServerManager: McpServerManager,
 ) : ApplicationRunner {
     private companion object {
         const val MAX_COOLDOWN_RETRIES = 3
@@ -72,6 +74,7 @@ class AppStartupRunner(
         logger.info("AppStartupRunner started")
 
         releaseUpdateScheduler.start()
+        mcpServerManager.startIfEnabled()
 
         FxUtils.launchOnBackground {
             runCatching { aiChatHistoryService.applyConfiguredRetention() }

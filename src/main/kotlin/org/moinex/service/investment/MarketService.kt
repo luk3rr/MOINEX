@@ -129,6 +129,13 @@ class MarketService(
                 updateMarketQuotesAndCommoditiesFromApi()
             }
 
+    /** What is stored, without asking the internet for it. */
+    fun findStoredBrazilianMarketIndicators(): BrazilianMarketIndicators? =
+        brazilianMarketIndicatorsRepository.findAll().maxByOrNull { it.id ?: 0 }
+
+    fun findStoredMarketQuotesAndCommodities(): MarketQuotesAndCommodities? =
+        marketQuotesAndCommoditiesRepository.findAll().maxByOrNull { it.id ?: 0 }
+
     private fun getBrazilianMarketIndicatorsAndCleanup(): BrazilianMarketIndicators =
         brazilianMarketIndicatorsRepository
             .findAll()

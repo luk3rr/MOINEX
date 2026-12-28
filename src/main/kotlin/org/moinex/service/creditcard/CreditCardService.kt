@@ -619,6 +619,8 @@ class CreditCardService(
 
     fun getAllArchivedCreditCards() = creditCardRepository.findAllByIsArchivedTrue()
 
+    fun getAllDebts(): List<CreditCardDebt> = creditCardDebtRepository.findAll()
+
     fun getAllCreditCardCredits() = creditCardCreditRepository.findAll()
 
     fun getAllPaidPaymentsByMonth(yearMonth: YearMonth) =

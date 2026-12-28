@@ -81,6 +81,7 @@
                       </HBox>
                       </children>
                   </VBox>
+                  <fx:include source="mcp_settings.fxml" />
                   <VBox styleClass="card" spacing="10.0">
                       <children>
                       <Label text="%settings.ai.sectionTitle" style="-fx-font-weight: bold;" />

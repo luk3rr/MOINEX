@@ -546,6 +546,8 @@ class WalletService(
         date: LocalDateTime,
     ): List<Transfer> = transfersRepository.findTransfersByWalletsFromDate(walletIds, date)
 
+    fun getAllWalletTransactions(): List<WalletTransaction> = walletTransactionRepository.findAll()
+
     fun getAllTransfers(): List<Transfer> = transfersRepository.findAll()
 
     fun getTransfersByWalletAndMonth(

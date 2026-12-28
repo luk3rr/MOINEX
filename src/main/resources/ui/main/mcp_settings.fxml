@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="card" spacing="10.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.moinex.ui.main.McpSettingsController">
+    <children>
+        <Label text="%settings.mcp.title" style="-fx-font-weight: bold;" />
+        <Label text="%settings.mcp.hint" wrapText="true" maxWidth="520.0" style="-fx-text-fill: theme-text-secondary;" />
+        <CheckBox fx:id="enabledCheckBox" text="%settings.mcp.enabled" />
+        <CheckBox fx:id="readOnlyCheckBox" text="%settings.mcp.readOnly" />
+        <Label fx:id="statusLabel" />
+        <HBox spacing="10.0" alignment="CENTER_LEFT">
+            <children>
+                <Label text="%settings.mcp.address" minWidth="70.0" />
+                <TextField fx:id="addressField" prefWidth="360.0" editable="false" />
+                <Button text="%settings.mcp.copy" onAction="#handleCopyAddress" />
+            </children>
+        </HBox>
+        <HBox spacing="10.0" alignment="CENTER_LEFT">
+            <children>
+                <Label text="%settings.mcp.token" minWidth="70.0" />
+                <StackPane>
+                    <children>
+                        <PasswordField fx:id="tokenMaskedField" prefWidth="360.0" editable="false" />
+                        <TextField fx:id="tokenPlainField" prefWidth="360.0" editable="false" visible="false" />
+                    </children>
+                </StackPane>
+                <Button fx:id="showTokenButton" text="%settings.mcp.show" onAction="#handleToggleToken" />
+                <Button text="%settings.mcp.copy" onAction="#handleCopyToken" />
+                <Button text="%settings.mcp.regenerate" onAction="#handleRegenerateToken" />
+            </children>
+        </HBox>
+        <HBox spacing="10.0" alignment="CENTER_LEFT">
+            <children>
+                <Button styleClass="accent" text="%settings.mcp.copyCommand" onAction="#handleCopyCommand" />
+                <Button text="%settings.mcp.showCalls" onAction="#handleShowCalls" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

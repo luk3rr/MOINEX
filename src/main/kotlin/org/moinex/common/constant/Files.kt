@@ -159,6 +159,7 @@ object Files {
     const val SPLASH_SCREEN_FXML: String = UI_MAIN_PATH + ("splash_screen." + "fxml")
 
     // UI dialog package
+    const val MCP_CALLS_FXML: String = UI_DIALOG_PATH + "mcp_calls.fxml"
     const val ADD_CATEGORY_FXML: String = UI_DIALOG_PATH + ("add_category." + "fxml")
     const val REMOVE_CATEGORY_FXML: String = UI_DIALOG_PATH + "remove_category.fxml"
     const val MANAGE_CATEGORY_FXML: String = UI_DIALOG_PATH + "manage_category.fxml"
