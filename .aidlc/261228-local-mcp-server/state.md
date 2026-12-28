@@ -1,14 +1,14 @@
 # AI-DLC State — local-mcp-server
 
 - Intent: 261228-local-mcp-server
-- Status: IN_PROGRESS
+- Status: COMPLETE
 - Profile: custom (enxuta)   Depth: Standard   Tests: Standard
 - Project type: brownfield   Repos: MOINEX (HEAD d6a7644e)
 - Switches: collaborators=off reviewers=off plan_approval=off walking_skeleton=on autonomy=gated iteration=unit-major
 - Verification command: ver tasks.md (aprovado 2026-12-28)
 - Branch: main (direto, por escolha do dono; M-014). Trabalho em worktree próprio, com fast-forward na main por etapa
 - Language: chat=pt-BR files=pt-BR
-- Current: E1 e E2 publicadas (CI verde). E3 construída e verificada, aguardando revisão do diff e commit
+- Current: concluído; E1 2e3421a5, E2 1131aadd, E3 8b3e51a9 na main, CI verde
 
 ## Route
 Legend: [x] done · [>] current · [ ] pending · [S] skipped
@@ -23,9 +23,9 @@ Legend: [x] done · [>] current · [ ] pending · [S] skipped
 - [x] 2.8 Contracts
 - [x] 2.9 Delivery Plan
 ### Construction
-- [ ] 3.1 Functional Design
-- [ ] 3.5 Code Generation
-- [ ] 3.6 Build & Test
+- [x] 3.1 Functional Design
+- [x] 3.5 Code Generation
+- [x] 3.6 Build & Test
 
 ## Memory candidates
 (none)
