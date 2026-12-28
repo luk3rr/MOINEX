@@ -45,6 +45,30 @@ class McpArgs(
 
     fun month(name: String): YearMonth? = parsed(name, "a month as YYYY-MM", YearMonth::parse)
 
+    fun requiredDecimal(name: String): BigDecimal = decimal(name) ?: missing(name)
+
+    fun requiredMonth(name: String): YearMonth = month(name) ?: missing(name)
+
+    inline fun <reified E : Enum<E>> requiredEnum(name: String): E =
+        enum<E>(name) ?: throw McpToolException("$name is required")
+
+    fun ints(name: String): List<Int>? =
+        array(name)?.map {
+            if (it.isIntegralNumber && it.canConvertToInt()) it.asInt() else fail(name, "a list of integers")
+        }
+
+    fun objects(name: String): List<McpArgs>? =
+        array(name)?.map { if (it.isObject) McpArgs(it) else fail(name, "a list of objects") }
+
+    /** The text of [name] when given, where an empty text clears the value, or [current] when not given. */
+    fun text(
+        name: String,
+        current: String?,
+    ): String? = if (has(name)) string(name)?.takeIf { it.isNotBlank() } else current
+
+    private fun array(name: String): List<JsonNode>? =
+        value(name)?.let { if (it.isArray) it.toList() else fail(name, "a list") }
+
     inline fun <reified E : Enum<E>> enum(name: String): E? {
         val text = string(name) ?: return null
         return enumValues<E>().firstOrNull { it.name.equals(text, ignoreCase = true) }

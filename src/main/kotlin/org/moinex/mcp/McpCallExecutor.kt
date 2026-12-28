@@ -7,14 +7,19 @@
 package org.moinex.mcp
 
 import com.fasterxml.jackson.databind.JsonNode
+import jakarta.persistence.EntityExistsException
+import jakarta.persistence.EntityNotFoundException
 import org.moinex.common.ClockProvider
+import org.moinex.exception.MoinexException
 import org.moinex.mcp.tools.McpArgs
 import org.moinex.mcp.tools.McpTool
 import org.moinex.mcp.tools.McpToolException
+import org.moinex.mcp.write.McpWriteRunner
 import org.moinex.model.mcp.McpCallOutcome
 import org.moinex.service.NotificationService
 import org.moinex.service.mcp.McpAuditService
 import org.slf4j.LoggerFactory
+import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.stereotype.Component
 import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.transaction.support.TransactionTemplate
@@ -24,13 +29,14 @@ data class McpCallResult(
     val isError: Boolean,
 )
 
-/** Runs one tool call: checks the arguments, applies the read-only mode and records what happened. */
+/** Runs one tool call: checks the arguments, applies the read-only mode, runs it and records what happened. */
 @Component
 class McpCallExecutor(
     transactionManager: PlatformTransactionManager,
     private val auditService: McpAuditService,
     private val notificationService: NotificationService,
     private val clockProvider: ClockProvider,
+    private val writeRunner: McpWriteRunner,
 ) {
     private val logger = LoggerFactory.getLogger(McpCallExecutor::class.java)
     private val transaction = TransactionTemplate(transactionManager)
@@ -50,9 +56,15 @@ class McpCallExecutor(
         }
         return try {
             checkArgumentNames(tool, arguments)
-            val value = read(tool, McpArgs(arguments))
-            audit(tool, McpCallOutcome.OK)
-            McpCallResult(McpJson.write(value), isError = false)
+            if (tool.writes) {
+                val written = writeRunner.run(tool, arguments)
+                audit(tool, McpCallOutcome.OK, dryRun = written.dryRun, changesJson = written.changesJson)
+                McpCallResult(written.json, isError = false)
+            } else {
+                val value = read(tool, McpArgs(arguments))
+                audit(tool, McpCallOutcome.OK)
+                McpCallResult(McpJson.write(value), isError = false)
+            }
         } catch (e: McpToolException) {
             failure(tool, McpCallOutcome.ERROR, e.code, e.message.orEmpty())
         } catch (e: IllegalArgumentException) {
@@ -61,6 +73,14 @@ class McpCallExecutor(
             failure(tool, McpCallOutcome.ERROR, "VALIDATION_ERROR", e.message.orEmpty())
         } catch (e: NoSuchElementException) {
             failure(tool, McpCallOutcome.ERROR, "NOT_FOUND", e.message.orEmpty())
+        } catch (e: EntityNotFoundException) {
+            failure(tool, McpCallOutcome.ERROR, "NOT_FOUND", e.message.orEmpty())
+        } catch (e: EntityExistsException) {
+            failure(tool, McpCallOutcome.ERROR, "VALIDATION_ERROR", e.message.orEmpty())
+        } catch (e: MoinexException) {
+            failure(tool, McpCallOutcome.ERROR, "VALIDATION_ERROR", e.message.orEmpty())
+        } catch (e: DataIntegrityViolationException) {
+            failure(tool, McpCallOutcome.ERROR, "VALIDATION_ERROR", e.mostSpecificCause.message.orEmpty())
         } catch (e: Exception) {
             logger.warn("MCP tool {} failed", tool.name, e)
             failure(tool, McpCallOutcome.ERROR, "INTERNAL_ERROR", e.message ?: e.javaClass.simpleName)
@@ -114,8 +134,11 @@ class McpCallExecutor(
         tool: McpTool,
         outcome: McpCallOutcome,
         message: String? = null,
+        dryRun: Boolean = false,
+        changesJson: String? = null,
     ) {
-        runCatching { auditService.record(tool.name, outcome, write = tool.writes, message = message) }
-            .onFailure { logger.warn("Could not record the MCP call at {}: {}", clockProvider.now(), it.message) }
+        runCatching {
+            auditService.record(tool.name, outcome, tool.writes, dryRun, message, changesJson)
+        }.onFailure { logger.warn("Could not record the MCP call at {}: {}", clockProvider.now(), it.message) }
     }
 }

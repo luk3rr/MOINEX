@@ -405,6 +405,27 @@ class BondService(
         bond.isHeldInReais() && getAverageUnitPrice(bond).compareTo(BigDecimal.ONE) == 0
 
     /**
+     * The profit of redeeming [quantity] units at [unitPrice]: the gain over the average price paid, plus the interest
+     * taken out, minus fees and taxes.
+     */
+    @Transactional(readOnly = true)
+    fun redemptionNetProfit(
+        bond: Bond,
+        quantity: BigDecimal,
+        unitPrice: BigDecimal,
+        interest: BigDecimal,
+        fees: BigDecimal,
+        taxes: BigDecimal,
+    ): BigDecimal =
+        unitPrice
+            .subtract(getAverageUnitPrice(bond))
+            .multiply(quantity)
+            .add(interest)
+            .subtract(fees)
+            .subtract(taxes)
+            .toRounded()
+
+    /**
      * What a redemption of [quantity] units at [unitPrice] on [date] takes out besides the principal: the same share
      * of the interest held in the bond as the share of the principal redeemed, and the estimated tax on it.
      */

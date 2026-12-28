@@ -34,7 +34,7 @@ mensais e a exibição de gráficos, proporcionando uma visão clara da saúde f
 - **Privacidade:** Os seus dados financeiros são armazenados localmente no seu computador. O assistente de IA é
   opcional - quando configurado, mensagens e arquivos anexados são enviados ao provedor de IA escolhido, mas a IA
   nunca grava nada sozinha: toda transação proposta só é salva depois da sua revisão e confirmação manual.
-- **Servidor MCP (local, opcional):** deixe o seu próprio assistente (Claude Code, por exemplo) consultar os dados do
+- **Servidor MCP (local, opcional):** deixe o seu próprio assistente (Claude Code, por exemplo) consultar e alterar os dados do
   MOINEX pela sua máquina. Vem desligado. Veja [docs/mcp.md](./docs/mcp.md).
 - **Software Livre:** Código aberto e transparente.
 

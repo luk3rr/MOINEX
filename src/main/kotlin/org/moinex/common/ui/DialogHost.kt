@@ -45,6 +45,9 @@ class DialogHost(
 
     val isOpen: Boolean get() = !stack.isEmpty()
 
+    /** Runs each time the last open dialog closes. */
+    var onAllClosed: Runnable? = null
+
     /**
      * Keeps [node], such as the toast stack, above every dialog.
      */
@@ -116,6 +119,7 @@ class DialogHost(
             if (level.blocking) pendingExit.add(level)
         }
         releaseInnermostLoop()
+        if (!isOpen) onAllClosed?.run()
     }
 
     /**

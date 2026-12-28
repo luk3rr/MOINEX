@@ -17,7 +17,6 @@ import javafx.scene.layout.Pane
 import org.moinex.common.constant.Constants
 import org.moinex.common.constant.Styles
 import org.moinex.common.constant.TranslationKeys
-import org.moinex.common.extension.toRounded
 import org.moinex.common.ui.FieldValidation
 import org.moinex.common.ui.closeDialog
 import org.moinex.common.util.UIUtils
@@ -392,16 +391,7 @@ class AddBondSaleController(
             val fees = if (!feesStr.isNullOrBlank()) feesStr.toBigDecimal() else BigDecimal.ZERO
             val taxes = if (!taxesStr.isNullOrBlank()) taxesStr.toBigDecimal() else BigDecimal.ZERO
 
-            val averageUnitPrice = bondService.getAverageUnitPrice(bond)
-
-            val profit =
-                saleUnitPrice
-                    .subtract(averageUnitPrice)
-                    .multiply(quantity)
-                    .add(interest)
-                    .subtract(fees)
-                    .subtract(taxes)
-                    .toRounded()
+            val profit = bondService.redemptionNetProfit(bond, quantity, saleUnitPrice, interest, fees, taxes)
 
             netProfitField.text = profit.toString()
         }.onFailure {

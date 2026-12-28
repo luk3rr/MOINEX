@@ -44,6 +44,7 @@ import org.moinex.common.ui.Icons
 import org.moinex.common.ui.ScreenActionProvider
 import org.moinex.common.util.AppVersion
 import org.moinex.common.util.WindowUtils
+import org.moinex.mcp.write.McpDataChangedEvent
 import org.moinex.service.NotificationService
 import org.moinex.service.PreferencesService
 import org.moinex.service.ThemeService
@@ -59,6 +60,7 @@ import org.moinex.ui.common.search.SearchHost
 import org.moinex.ui.common.search.SearchScreen
 import org.slf4j.LoggerFactory
 import org.springframework.context.ConfigurableApplicationContext
+import org.springframework.context.event.EventListener
 import org.springframework.stereotype.Controller
 import java.io.IOException
 import kotlin.math.abs
@@ -125,6 +127,7 @@ class MainController(
     private lateinit var versionLabel: Label
 
     private var currentContent: Pair<String, String>? = null
+    private var isReloadPending = false
     private var isMenuExpanded = false
     private var isNotificationPanelOpen = false
     private lateinit var sidebarButtons: Array<Button>
@@ -233,6 +236,7 @@ class MainController(
 
         dialogHost = DialogHost(rootPane)
         WindowUtils.dialogHost = dialogHost
+        dialogHost.onAllClosed = Runnable { if (isReloadPending) Platform.runLater(::reloadAfterExternalChange) }
 
         // Toast overlay must be added last to stay on top of everything (highest Z-order)
         toastOverlay =
@@ -460,6 +464,26 @@ class MainController(
     @FXML
     private fun handleToggleNotifications() {
         if (isNotificationPanelOpen) closeNotificationPanel() else openNotificationPanel()
+    }
+
+    @EventListener
+    fun onExternalDataChange(event: McpDataChangedEvent) {
+        logger.debug("Data changed by the MCP tool {}", event.tool)
+        Platform.runLater(::reloadAfterExternalChange)
+    }
+
+    /**
+     * Loads the open screen again so that it shows the new data, waiting for the dialogs to close. The assistant and
+     * the settings screens stay as they are.
+     */
+    private fun reloadAfterExternalChange() {
+        if (!::dialogHost.isInitialized) return
+        isReloadPending = dialogHost.isOpen
+        if (isReloadPending) return
+
+        currentContent
+            ?.takeUnless { it.key == Files.AI_CHAT_FXML || it.key == Files.SETTINGS_FXML }
+            ?.let { loadContent(it.key, it.value) }
     }
 
     fun loadContent(

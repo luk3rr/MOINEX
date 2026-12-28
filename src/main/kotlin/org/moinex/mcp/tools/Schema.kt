@@ -64,6 +64,23 @@ class SchemaBuilder {
         required: Boolean = false,
     ) = add(name, required, mapOf("type" to "string", "enum" to values, "description" to description))
 
+    fun integers(
+        name: String,
+        description: String,
+        required: Boolean = false,
+    ) = add(
+        name,
+        required,
+        mapOf("type" to "array", "items" to mapOf("type" to "integer"), "description" to description),
+    )
+
+    fun objects(
+        name: String,
+        description: String,
+        required: Boolean = false,
+        item: SchemaBuilder.() -> Unit,
+    ) = add(name, required, mapOf("type" to "array", "items" to schema(item), "description" to description))
+
     fun paging() {
         integer("limit", "Items per page, default ${Page.DEFAULT_LIMIT}, at most ${Page.MAX_LIMIT}.")
         integer("offset", "Items to skip, default 0.")

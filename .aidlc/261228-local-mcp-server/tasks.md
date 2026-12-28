@@ -29,11 +29,11 @@ Esqueleto: U1 com `server_info` respondendo ao Claude Code é a primeira fatia p
 - [x] T-8 fluxo real e capturas
 
 ### E2
-- [ ] T-9 (U4; FR-5, FR-6, FR-8) transação/`dryRun`, mudanças, `confirm`, idempotência, recarga da tela
-- [ ] T-10 (U5; FR-4) carteiras, lançamentos, transferências, recorrentes, categorias
-- [ ] T-11 (U5; FR-4) cartões
-- [ ] T-12 (U5; FR-4) investimentos
-- [ ] T-13 (U5; FR-4) planejamento, lista de desejos, calendário, notificações, conversas
+- [x] T-9 (U4; FR-5, FR-6, FR-8) transação/`dryRun`, mudanças, `confirm`, idempotência, recarga da tela
+- [x] T-10 (U5; FR-4) carteiras, lançamentos, transferências, recorrentes, categorias
+- [x] T-11 (U5; FR-4) cartões
+- [x] T-12 (U5; FR-4) investimentos
+- [x] T-13 (U5; FR-4) planejamento, lista de desejos, calendário, notificações, conversas
 
 ### E3
 - [ ] T-14 (U6; FR-9) importar/exportar e manutenção
