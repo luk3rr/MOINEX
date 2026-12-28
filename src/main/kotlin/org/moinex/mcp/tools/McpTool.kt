@@ -18,6 +18,9 @@ class McpToolException(
  * @property writes true when the tool changes data; such tools disappear in read-only mode
  * @property destructive true when what it does cannot be undone from the app
  * @property covers the service functions this tool gives access to, as `Service.function`
+ * @property transactional false for tools that reach the internet or files: they cannot hold the only database
+ * connection while they wait, so they run outside a transaction and have no dry run
+ * @property preview what a destructive tool that is not transactional would do, shown before the confirmation
  */
 data class McpTool(
     val name: String,
@@ -26,6 +29,8 @@ data class McpTool(
     val writes: Boolean = false,
     val destructive: Boolean = false,
     val covers: List<String> = emptyList(),
+    val transactional: Boolean = true,
+    val preview: ((McpArgs) -> Any)? = null,
     val handler: (McpArgs) -> Any,
 )
 

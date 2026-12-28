@@ -36,6 +36,6 @@ Esqueleto: U1 com `server_info` respondendo ao Claude Code é a primeira fatia p
 - [x] T-13 (U5; FR-4) planejamento, lista de desejos, calendário, notificações, conversas
 
 ### E3
-- [ ] T-14 (U6; FR-9) importar/exportar e manutenção
-- [ ] T-15 (U7; FR-11) teste de cobertura e exclusões
-- [ ] T-16 (U7; FR-10) matriz e docs finais
+- [x] T-14 (U6; FR-9) importar/exportar e manutenção
+- [x] T-15 (U7; FR-11) teste de cobertura e exclusões
+- [x] T-16 (U7; FR-10) matriz e docs finais

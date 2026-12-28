@@ -375,7 +375,7 @@ class McpWriteToolsTest :
                         app
                             .get<McpToolRegistry>()
                             .all()
-                            .filter { it.writes && it.name !in called }
+                            .filter { it.writes && it.transactional && it.name !in called }
                             .map { it.name }
                     uncalled shouldContainExactlyInAnyOrder
                         listOf(
@@ -383,6 +383,8 @@ class McpWriteToolsTest :
                             "rename_ai_chat",
                             "reset_bond_monthly_interest",
                             "set_bond_monthly_interest",
+                            "process_due_recurring",
+                            "recalculate_bond_interest",
                         )
                 }
             }

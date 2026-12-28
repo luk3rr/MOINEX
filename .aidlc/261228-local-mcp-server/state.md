@@ -8,7 +8,7 @@
 - Verification command: ver tasks.md (aprovado 2026-12-28)
 - Branch: main (direto, por escolha do dono; M-014). Trabalho em worktree próprio, com fast-forward na main por etapa
 - Language: chat=pt-BR files=pt-BR
-- Current: E1 mergeada e publicada (2e3421a5, CI verde). E2 (U4, U5) construída e verificada, aguardando revisão do diff e commit
+- Current: E1 e E2 publicadas (CI verde). E3 construída e verificada, aguardando revisão do diff e commit
 
 ## Route
 Legend: [x] done · [>] current · [ ] pending · [S] skipped

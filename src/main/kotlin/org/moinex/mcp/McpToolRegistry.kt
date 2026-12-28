@@ -33,8 +33,10 @@ class McpToolRegistry(
 
     private fun withWriteArguments(tool: McpTool): McpTool {
         val properties = LinkedHashMap<Any?, Any?>(tool.inputSchema["properties"] as Map<*, *>)
-        properties[McpWriteRunner.DRY_RUN] =
-            mapOf("type" to "boolean", "description" to "Show what would change without changing anything.")
+        if (tool.transactional) {
+            properties[McpWriteRunner.DRY_RUN] =
+                mapOf("type" to "boolean", "description" to "Show what would change without changing anything.")
+        }
         properties[McpWriteRunner.IDEMPOTENCY_KEY] =
             mapOf(
                 "type" to "string",

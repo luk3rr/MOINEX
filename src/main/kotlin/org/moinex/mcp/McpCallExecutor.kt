@@ -10,6 +10,8 @@ import com.fasterxml.jackson.databind.JsonNode
 import jakarta.persistence.EntityExistsException
 import jakarta.persistence.EntityNotFoundException
 import org.moinex.common.ClockProvider
+import org.moinex.dataexchange.imports.ImportExecutionException
+import org.moinex.dataexchange.spec.DataExchangeException
 import org.moinex.exception.MoinexException
 import org.moinex.mcp.tools.McpArgs
 import org.moinex.mcp.tools.McpTool
@@ -77,6 +79,10 @@ class McpCallExecutor(
             failure(tool, McpCallOutcome.ERROR, "NOT_FOUND", e.message.orEmpty())
         } catch (e: EntityExistsException) {
             failure(tool, McpCallOutcome.ERROR, "VALIDATION_ERROR", e.message.orEmpty())
+        } catch (e: ImportExecutionException) {
+            failure(tool, McpCallOutcome.ERROR, "VALIDATION_ERROR", e.message.orEmpty())
+        } catch (e: DataExchangeException) {
+            failure(tool, McpCallOutcome.ERROR, "VALIDATION_ERROR", e.message.orEmpty())
         } catch (e: MoinexException) {
             failure(tool, McpCallOutcome.ERROR, "VALIDATION_ERROR", e.message.orEmpty())
         } catch (e: DataIntegrityViolationException) {
@@ -94,13 +100,15 @@ class McpCallExecutor(
     private fun read(
         tool: McpTool,
         args: McpArgs,
-    ): Any =
-        notificationService.withoutNotifications {
+    ): Any {
+        if (!tool.transactional) return McpJson.plain(tool.handler(args))!!
+        return notificationService.withoutNotifications {
             transaction.execute { status ->
                 status.setRollbackOnly()
                 McpJson.plain(tool.handler(args))
             }!!
         }
+    }
 
     private fun checkArgumentNames(
         tool: McpTool,

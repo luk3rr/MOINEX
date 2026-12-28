@@ -38,7 +38,14 @@ import java.time.Clock
 @EntityScan(basePackages = ["org.moinex.model"])
 @EnableJpaRepositories(basePackages = ["org.moinex.repository"])
 @ComponentScan(
-    basePackages = ["org.moinex.service", "org.moinex.mcp", "org.moinex.ai", "org.moinex.common", "org.moinex.config"],
+    basePackages = [
+        "org.moinex.service",
+        "org.moinex.mcp",
+        "org.moinex.ai",
+        "org.moinex.common",
+        "org.moinex.config",
+        "org.moinex.dataexchange",
+    ],
     excludeFilters = [
         ComponentScan.Filter(
             type = FilterType.ASSIGNABLE_TYPE,
@@ -46,7 +53,12 @@ import java.time.Clock
         ),
         ComponentScan.Filter(
             type = FilterType.REGEX,
-            pattern = [".*Test.*", ".*Fake.*", "org\\.moinex\\.config\\.AppConfig"],
+            pattern = [
+                ".*Test.*",
+                ".*Fake.*",
+                "org\\.moinex\\.config\\.AppConfig",
+                "org\\.moinex\\.dataexchange\\.ui\\..*",
+            ],
         ),
     ],
 )

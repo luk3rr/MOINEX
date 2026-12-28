@@ -4,7 +4,7 @@ O MOINEX pode abrir um servidor [MCP](https://modelcontextprotocol.io) para que 
 ou qualquer cliente MCP) consulte e altere os seus dados. Ele é separado do assistente de IA embutido no app.
 
 Por padrão ele fica **desligado** e, quando ligado, em **somente leitura**. Para a IA alterar dados, desmarque
-**Somente leitura** no cartão do servidor. Importar/exportar e atualizar dados de mercado chegam numa próxima versão.
+**Somente leitura** no cartão do servidor.
 
 ## Como ligar
 
@@ -61,6 +61,13 @@ Exemplo de `changes`:
 ```json
 [{"entity": "Wallet", "id": 3, "action": "updated", "fields": {"balance": ["100.00", "74.10"]}}]
 ```
+
+## Internet e arquivos
+
+Atualizar preços e dados de mercado, recalcular históricos, exportar e importar demoram e não podem segurar o banco:
+essas ferramentas rodam fora de transação, **não têm `dryRun`** e não listam `changes`. Para a importação, a prévia é o
+`plan_import` (e a resposta `CONFIRMATION_REQUIRED` do `apply_import`). `export_data` grava todos os seus dados num
+arquivo novo no seu computador e nunca sobrescreve um existente.
 
 ## Convenções
 
@@ -120,6 +127,41 @@ Exemplo de `changes`:
 | Lista de desejos | `create_wishlist_item`, `update_wishlist_item`, `mark_wishlist_item_purchased`, `mark_wishlist_item_pending`†, `delete_wishlist_item`† |
 | Calendário | `create_calendar_event`, `update_calendar_event`, `delete_calendar_event`† |
 | Notificações e conversas | `mark_notifications_read`, `delete_all_notifications`†, `rename_ai_chat`, `delete_ai_chat`†, `delete_all_ai_chats`† |
+
+Também de leitura: `get_forecast`, `estimate_bond_redemption`, `preview_bond_interest_recalculation`,
+`check_integrity`, `list_exportable_data` e `plan_import`.
+
+### Internet, cálculos e arquivos
+
+| Área | Ferramentas |
+|---|---|
+| Mercado | `update_ticker_prices`, `rebuild_price_history`†, `update_market_data`, `update_fundamental_analysis` |
+| Cálculos | `recalculate_bond_interest`†, `recalculate_net_worth`, `recalculate_investment_performance`, `process_due_recurring` |
+| Arquivos | `export_data`, `apply_import`† |
+
+## Cobertura do app
+
+| O que o app faz | Ferramentas |
+|---|---|
+| Início e resumo anual | `get_overview`, `get_net_worth`, `get_annual_summary`, `summarize_transactions`, `get_forecast`, `recalculate_net_worth` |
+| Carteiras e categorias | `list_wallets`, `list_wallet_types`, `list_categories` e as de escrita de carteiras e categorias |
+| Lançamentos, transferências, recorrentes | `list_transactions`, `get_transaction`, `list_transfers`, `list_recurring_transactions` e as de escrita; `process_due_recurring` |
+| Cartões de crédito | `list_credit_cards`, `list_card_*`, `get_card_*`, `list_recurring_card_debts` e as de escrita de cartões |
+| Investimentos | `list_tickers`, `get_ticker`, `get_portfolio`, `get_performance`, operações, alocação, preços, análise fundamentalista e `check_integrity` |
+| Renda fixa | `list_bonds`, `get_bond`, `compare_bonds`, `estimate_bond_redemption`, operações e juros |
+| Metas, orçamento, FIRE | `list_goals`, `list_plans`, `get_plan_status`, `get_fire` e as de escrita |
+| Lista de desejos, calendário, notificações | as `list_*` e as de escrita |
+| Conversas do assistente | `list_ai_chats`, `get_ai_chat`, `rename_ai_chat`, `delete_ai_chat`†, `delete_all_ai_chats`† |
+| Importar e exportar | `list_exportable_data`, `export_data`, `plan_import`, `apply_import`† |
+
+**Fora do alcance, de propósito:** chaves de API e modelo do assistente embutido; envio de mensagens e anexos a ele;
+o liga/desliga, o modo, o token e o registro de chamadas do próprio servidor; local do banco; tema, idioma,
+ocultar valores e calculadora; verificação de nova versão; planilha modelo vazia.
+
+A lista exata, função por função e com o motivo, está em
+[`McpCoverageExclusions.kt`](../src/test/kotlin/org/moinex/mcp/McpCoverageExclusions.kt). O teste `McpCoverageTest`
+falha quando um service ganha uma função sem ferramenta nem exclusão, então essa cobertura não se perde sem alguém
+decidir.
 
 ## Protocolo
 

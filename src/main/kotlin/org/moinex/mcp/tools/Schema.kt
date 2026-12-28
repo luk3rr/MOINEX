@@ -64,6 +64,16 @@ class SchemaBuilder {
         required: Boolean = false,
     ) = add(name, required, mapOf("type" to "string", "enum" to values, "description" to description))
 
+    fun strings(
+        name: String,
+        description: String,
+        required: Boolean = false,
+    ) = add(
+        name,
+        required,
+        mapOf("type" to "array", "items" to mapOf("type" to "string"), "description" to description),
+    )
+
     fun integers(
         name: String,
         description: String,

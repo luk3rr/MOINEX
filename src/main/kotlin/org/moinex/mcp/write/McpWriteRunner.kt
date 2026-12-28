@@ -34,7 +34,7 @@ data class McpWriteResult(
 
 /**
  * Runs the tools that change data. A dry run executes the real operation inside a transaction and rolls it back, so
- * the preview follows exactly the rules of the app. Destructive tools require a confirmation, and a repeated
+ * the preview follows exactly the rules of the app. Tools that reach the internet or files run outside a transaction. Destructive tools require a confirmation, and a repeated
  * idempotency key returns the first answer without doing the operation again.
  */
 @Component
@@ -65,18 +65,25 @@ class McpWriteRunner(
         val key = args.string(IDEMPOTENCY_KEY)?.takeIf { it.isNotBlank() && !dryRun }
         val fingerprint = fingerprint(tool, arguments)
 
+        if (dryRun && !tool.transactional) throw McpToolException("${tool.name} has no dry run")
+
         key?.let { replay(it, fingerprint) }?.let { return it }
 
         if (tool.destructive && !dryRun && args.boolean(CONFIRM) != true) {
-            val preview = execute(tool, args, dryRun = true)
+            val preview =
+                if (tool.transactional) {
+                    execute(tool, args, dryRun = true).json
+                } else {
+                    tool.preview?.let { McpJson.write(it(args)) } ?: "none"
+                }
             throw McpToolException(
                 "${tool.name} cannot be undone. Show the user this preview and repeat the call with " +
-                    "\"confirm\": true if they agree. Preview: ${preview.json}",
+                    "\"confirm\": true if they agree. Preview: $preview",
                 "CONFIRMATION_REQUIRED",
             )
         }
 
-        val result = execute(tool, args, dryRun)
+        val result = if (tool.transactional) execute(tool, args, dryRun) else executeOutsideTransaction(tool, args)
         key?.let { remembered[it] = Remembered(fingerprint, result, clockProvider.now()) }
         if (!dryRun) eventPublisher.publishEvent(McpDataChangedEvent(tool.name))
         return result
@@ -105,6 +112,14 @@ class McpWriteRunner(
             }!!
         }
         return if (dryRun) notificationService.withoutNotifications { operation() } else operation()
+    }
+
+    private fun executeOutsideTransaction(
+        tool: McpTool,
+        args: McpArgs,
+    ): McpWriteResult {
+        val answer = linkedMapOf("dryRun" to false, "result" to McpJson.plain(tool.handler(args)))
+        return McpWriteResult(McpJson.write(answer), dryRun = false, changesJson = null)
     }
 
     private fun replay(

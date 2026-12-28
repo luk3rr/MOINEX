@@ -52,6 +52,9 @@ class McpArgs(
     inline fun <reified E : Enum<E>> requiredEnum(name: String): E =
         enum<E>(name) ?: throw McpToolException("$name is required")
 
+    fun strings(name: String): List<String>? =
+        array(name)?.map { if (it.isTextual) it.asText() else fail(name, "a list of strings") }
+
     fun ints(name: String): List<Int>? =
         array(name)?.map {
             if (it.isIntegralNumber && it.canConvertToInt()) it.asInt() else fail(name, "a list of integers")
